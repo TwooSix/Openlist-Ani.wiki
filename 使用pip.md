@@ -1,6 +1,6 @@
 # 使用PIP
 1. pip安装：`pip install openlist-ani`
-2. 在目录下新建一个`config.toml`配置文件，并填写配置文件如下(完整功能示例详解见[配置说明](https://github.com/TwooSix/Alist-MikananiRss/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E))
+2. 在目录下新建一个`config.toml`配置文件，参考以下内容，完成你的配置文件，详细配置可见项目根目录下的`config.toml.example`以及[配置说明](https://github.com/TwooSix/Alist-MikananiRss/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
 
 ```yaml
 [rss]
