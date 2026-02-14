@@ -4,7 +4,7 @@
     ```
     docker run -d \
     --network host \
-    -v /path/to/config.yaml:/config.yaml \
+    -v /path/to/config.toml:/config.toml \
     -v /path/to/data:/data \
     twosix26/openlist-ani:latest
     ```
