@@ -1,5 +1,5 @@
 1. 选择你的运行目录，在你的目录下新建一个`config.toml`文件，一个`data`文件夹
-2. 完成你的配置文件，详见[配置说明](https://github.com/TwooSix/Alist-MikananiRss/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
+2. 参考`config.toml.example`完成你的配置文件，具体可见[配置说明](https://github.com/TwooSix/Alist-MikananiRss/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)
 3. 复制以下命令，将其中的路径修改为你的实际路径，运行docker: 
     ```
     docker run -d \
