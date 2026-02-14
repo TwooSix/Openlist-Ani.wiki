@@ -1,1 +1,1 @@
-Welcome to the Alist-MikananiRss wiki!
+Welcome to the Openlist-Ani wiki!
