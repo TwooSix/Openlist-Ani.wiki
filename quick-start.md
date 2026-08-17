@@ -4,7 +4,19 @@
 
 1. 参照 [Openlist 官方文档](https://doc.oplist.org/guide) 部署 Openlist，并搭建好离线下载
 2. 准备好 RSS 订阅链接（如 [Mikan Project](https://mikanani.me)）
-3. 推荐准备好 LLM API Key（未配置时会使用本地正则解析 + TMDB 校验）
+3. 可选：准备 AI API Key，或安装并登录 Pi / Claude Code / Codex Agent（均未配置时元数据使用本地正则 + TMDB）
+
+非 Docker 安装支持 Python 3.11、3.12 和 3.13，使用 `libtorrent>=2.0.13,<2.1`
+（当前锁定版本为 2.0.13）。Windows x64 会在这三个 Python 版本上执行兼容性测试。
+如果本机执行 `import libtorrent` 失败，请先升级 Python 和 Openlist-Ani，并参考
+[PIP 安装指南](pip-installation)中的 Windows 检查步骤；不要继续使用不受支持的
+Python 版本或旧版 `libtorrent`。
+
+非 Docker 安装不需要手工安装 Pi 或 Node.js。首次启动 Assistant 时，程序会
+自动下载当前版本锁定的官方 Pi 独立包、校验 SHA-256，并安装到持久化 runtime
+目录。已有的 Pi 或显式配置的 `executable` 会直接复用。Windows 缺少 Bash 时，
+程序会以同样方式准备经过固定 SHA-256 校验的官方 PortableGit，不修改系统安装
+或全局 PATH。Docker 镜像已预装 Pi，并使用镜像内的 Bash。
 
 ## 🚀 安装与启动
 
@@ -21,28 +33,34 @@ pip install openlist-ani
 在运行目录下新建 `config.toml`，填入以下内容：
 
 ```toml
+config_version = 2
+
 [rss]
 urls = ["RSS订阅链接"]
 
-[openlist]
-url = "http://localhost:5244"       # Openlist 访问地址
-token = ""                          # 令牌，见「设置 → 其他 → 令牌」
-download_path = "/PikPak/Anime"     # 下载保存路径
-offline_download_tool = "QBITTORRENT"  # 离线下载工具
+[downloader]
+download_path = "/PikPak/Anime"
+rename_format = "{anime_name} S{season:02d}E{episode:02d} {fansub} {quality} {languages}"
 
-[metadata_parser]
-provider = "llm"                    # 推荐 llm + tmdb；未配置 LLM 时默认 regex + tmdb
+[downloader.openlist]
+url = "http://localhost:5244"
+token = ""
+offline_download_tool = "qBittorrent"
 
-[metadata_validator]
-provider = "tmdb"
+[metadata]
+pipeline = ["regex", "tmdb"]
 
-[llm]
-openai_api_key = ""                 # LLM API Key；启用 AI 助理时也必填
-openai_base_url = "https://api.deepseek.com/v1"
-openai_model = "deepseek-chat"
+# 可选：启用 AI Metadata；Assistant 会通过内置 Pi 使用此 API。
+# [ai.sources.primary]
+# type = "api"
+# provider = "openai-compatible"
+# api_key = "sk-xxx"
+# base_url = "https://api.deepseek.com/v1"
+# model = "deepseek-chat"
+# 推荐把 metadata.pipeline 改为 ["ai", "tmdb"]
 ```
 
-> 完整配置项请参考 [配置说明](配置说明)
+> 完整配置项请参考 [配置说明](configuration)
 
 **3. 启动**
 
@@ -60,7 +78,7 @@ enabled = true
 
 [assistant.telegram]
 bot_token = ""        # 从 @BotFather 获取
-allowed_users = []    # 允许的用户 ID 列表（留空则允许所有人，建议设置具体 ID）
+allowed_users = [123456789]  # 必填；只有这些用户可以使用 Assistant
 ```
 
 ```bash
@@ -90,7 +108,7 @@ docker run -d \
 > 将 `/path/to/` 替换为你的实际路径。
 > 使用 `--network host` 模式，配置文件和本机运行完全一致。
 > 如需启用 AI 助理，填写好配置后将 `ENABLE_ASSISTANT` 设为 `true`。
-> 详细说明见 [Docker 部署指南](Docker部署指南)。
+> 详细说明见 [Docker 部署指南](docker-deployment)。
 
 ### 方式三：从源码编译
 
